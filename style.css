@@ -1,0 +1,266 @@
+:root {
+    --bg: #0B0B0B;
+    --panel: #151515;
+    --panel-light: #202020;
+
+    --gold: #C6A875;
+    --white: #EEEAE2;
+    --muted: #99958E;
+    --border: #34322E;
+
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--sans);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links,
+.nav-actions {
+    display: flex;
+    gap: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover,
+.nav-actions a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 70px 7%;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.hero h1 span,
+.intro h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 400px;
+    color: var(--muted);
+    margin: 25px 0 35px;
+}
+
+.hero-image {
+    height: 520px;
+    background:
+      linear-gradient(
+        rgba(0,0,0,.1),
+        rgba(0,0,0,.2)
+      ),
+      url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200")
+      center/cover;
+}
+
+.btn-primary,
+.btn-outline {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 1px solid var(--gold);
+    letter-spacing: 2px;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #0B0B0B;
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.btn-outline {
+    color: var(--gold);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+.intro {
+    text-align: center;
+    padding: 100px 20px;
+    background: var(--panel);
+}
+
+.intro h2,
+.banner h2 {
+    font-family: var(--serif);
+    font-size: clamp(35px, 5vw, 60px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.intro > p:last-child {
+    max-width: 480px;
+    margin: 20px auto 0;
+    color: var(--muted);
+}
+
+.collection {
+    padding: 100px 7%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+}
+
+.section-heading > a {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.product-card img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.product-info p {
+    color: var(--gold);
+    margin-top: 8px;
+}
+
+.banner {
+    text-align: center;
+    padding: 100px 20px;
+    background: var(--panel);
+}
+
+.banner .btn-outline {
+    margin-top: 30px;
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 60px 7% 25px;
+}
+
+.footer h3 {
+    font-family: var(--serif);
+    letter-spacing: 3px;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+    margin: 25px 0;
+    font-size: 12px;
+}
+
+.copyright {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
