@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout | ALICE PANDAREE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">ALICE <span>PANDAREE</span></a>
+</header>
+
+<main class="collection">
+
+    <h1>Checkout</h1>
+
+    <form id="checkout-form">
+
+        <input name="fullName" placeholder="Full Name" required>
+        <input name="phone" placeholder="Phone Number" required>
+        <input name="address" placeholder="Address" required>
+        <input name="city" placeholder="City" required>
+        <input name="postalCode" placeholder="Postal Code" required>
+
+        <h2>Payment Method</h2>
+
+        <label>
+            <input type="radio" name="payment" value="STRIPE" required>
+            Credit / Debit Card
+        </label>
+
+        <label>
+            <input type="radio" name="payment" value="OPN">
+            PromptPay
+        </label>
+
+        <button class="btn-primary" type="submit">
+            PLACE ORDER
+        </button>
+
+    </form>
+
+    <p id="checkout-message"></p>
+
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

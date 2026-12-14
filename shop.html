@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | ALICE PANDAREE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .shop-header {
+            padding: 90px 7% 60px;
+            text-align: center;
+            background: var(--panel);
+        }
+
+        .shop-header h1 {
+            font-family: var(--serif);
+            font-size: 55px;
+            font-weight: 400;
+        }
+
+        .shop-toolbar {
+            padding: 40px 7% 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .shop-toolbar input,
+        .shop-toolbar select {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 14px;
+            outline: none;
+        }
+
+        .shop-toolbar input {
+            width: 300px;
+        }
+
+        .shop-toolbar select {
+            min-width: 170px;
+        }
+
+        .shop-products {
+            padding: 30px 7% 100px;
+        }
+
+        .shop-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+        }
+
+        .shop-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .shop-card-info {
+            padding: 20px;
+        }
+
+        .shop-card-info h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+        }
+
+        .shop-card-info p {
+            color: var(--gold);
+            margin: 10px 0;
+        }
+
+        .shop-card button {
+            width: 100%;
+            padding: 13px;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            letter-spacing: 1px;
+        }
+
+        .shop-card button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .shop-card button:hover:not(:disabled) {
+            background: var(--white);
+        }
+
+        .shop-message {
+            color: var(--muted);
+            text-align: center;
+            padding: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .shop-header h1 {
+                font-size: 38px;
+            }
+
+            .shop-toolbar input {
+                width: 100%;
+            }
+
+            .shop-toolbar select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        ALICE <span>PANDAREE</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Collection</a>
+        <a href="#footer">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="login.html">Account</a>
+        <a href="cart.html">
+            Bag (<span id="cart-count">0</span>)
+        </a>
+    </div>
+
+</header>
+
+<main>
+
+    <section class="shop-header">
+
+        <p class="eyebrow">THE SIGNATURE COLLECTION</p>
+
+        <h1>Discover Your Style.</h1>
+
+        <p style="color:var(--muted); margin-top:15px;">
+            Curated pieces. Timeless elegance.
+        </p>
+
+    </section>
+
+    <section class="shop-toolbar">
+
+        <input
+            type="search"
+            id="search-input"
+            placeholder="Search collection..."
+        >
+
+        <select id="sort-select">
+            <option value="newest">Newest Arrivals</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+        </select>
+
+    </section>
+
+    <section class="shop-products">
+
+        <div class="product-grid" id="product-grid">
+
+            <p class="shop-message">
+                Loading collection...
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer" id="footer">
+
+    <h3>ALICE PANDAREE</h3>
+
+    <p>Timeless style. Modern identity.</p>
+
+    <p class="copyright">
+        © 2026 ALICE PANDAREE. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+
+let allProducts = [];
+
+const grid = document.getElementById("product-grid");
+const searchInput = document.getElementById("search-input");
+const sortSelect = document.getElementById("sort-select");
+
+async function loadProducts() {
+
+    try {
+
+        allProducts = await apiRequest("/products");
+
+        renderProducts();
+
+    } catch(error) {
+
+        grid.textContent = "Unable to load products.";
+
+    }
+
+}
+
+function renderProducts() {
+
+    const search = searchInput.value.toLowerCase();
+
+    let products = allProducts.filter(product =>
+        product.name.toLowerCase().includes(search)
+    );
+
+    const sort = sortSelect.value;
+
+    if(sort === "price-low") {
+        products.sort((a,b) => Number(a.price) - Number(b.price));
+    }
+
+    if(sort === "price-high") {
+        products.sort((a,b) => Number(b.price) - Number(a.price));
+    }
+
+    if(sort === "name") {
+        products.sort((a,b) => a.name.localeCompare(b.name));
+    }
+
+    if(products.length === 0) {
+        grid.textContent = "No products found.";
+        return;
+    }
+
+    grid.innerHTML = products.map(product => `
+
+        <article class="shop-card">
+
+            <a href="product.html?id=${product.id}">
+
+                <img
+                    src="${escapeHTML(product.image || "")}"
+                    alt="${escapeHTML(product.name)}"
+                    loading="lazy"
+                >
+
+            </a>
+
+            <div class="shop-card-info">
+
+                <h3>${escapeHTML(product.name)}</h3>
+
+                <p>
+                    ฿${Number(product.price).toLocaleString("th-TH")}
+
+                    ${product.compareAtPrice != null ? `
+                        <del style="color:#888; margin-left:8px;">
+                            ฿${Number(product.compareAtPrice).toLocaleString("th-TH")}
+                        </del>
+                    ` : ""}
+                </p>
+
+            </div>
+
+        </article>
+
+    `).join("");
+
+    grid.querySelectorAll("button[data-product-id]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const product = allProducts.find(
+                item => item.id === Number(button.dataset.productId)
+            );
+
+            if(product) addToCart(product);
+
+        });
+
+    });
+
+}
+
+searchInput.addEventListener("input", renderProducts);
+sortSelect.addEventListener("change", renderProducts);
+
+loadProducts();
+
+</script>
+
+</body>
+</html>

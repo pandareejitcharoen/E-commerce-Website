@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | ALICE PANDAREE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .account-container {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 20px;
+        }
+
+        .account-header {
+            margin-bottom: 40px;
+        }
+
+        .account-header h1 {
+            font-family: var(--serif);
+            font-size: 42px;
+            font-weight: 400;
+        }
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        .account-sidebar,
+        .account-content {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 30px;
+        }
+
+        .account-sidebar button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .account-sidebar button:hover,
+        .account-sidebar button.active {
+            color: var(--gold);
+        }
+
+        .account-content h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .profile-info {
+            margin-bottom: 20px;
+            color: var(--muted);
+        }
+
+        .profile-info strong {
+            display: block;
+            color: var(--white);
+            margin-top: 5px;
+        }
+
+        .order-item {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            color: #d98d8d !important;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 700px) {
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .account-header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        ALICE <span>PANDAREE</span>
+    </a>
+
+    <div class="nav-actions">
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Bag</a>
+    </div>
+</header>
+
+<main class="account-container">
+
+    <div class="account-header">
+        <p class="eyebrow">PERSONAL SPACE</p>
+        <h1>My Account</h1>
+        <p>Welcome to ALICE PANDAREE.</p>
+    </div>
+
+    <div class="account-grid">
+
+        <aside class="account-sidebar">
+
+            <button class="active" onclick="showTab('profile', this)">
+                My Profile
+            </button>
+
+            <button onclick="showTab('orders', this)">
+                My Orders
+            </button>
+
+            <button onclick="showTab('settings', this)">
+                Account Settings
+            </button>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </aside>
+
+        <section class="account-content">
+
+            <!-- PROFILE -->
+
+            <div id="profile">
+
+                <h2>Personal Information</h2>
+
+                <div class="profile-info">
+                    Full Name
+                    <strong id="user-name">Loading...</strong>
+                </div>
+
+                <div class="profile-info">
+                    Email Address
+                    <strong id="user-email">Loading...</strong>
+                </div>
+
+                <div class="profile-info">
+                    Account Type
+                    <strong id="user-role">Customer</strong>
+                </div>
+
+            </div>
+
+            <!-- ORDERS -->
+
+            <div id="orders" class="hidden">
+
+                <h2>Order History</h2>
+
+                <div id="order-list">
+                    Loading orders...
+                </div>
+
+            </div>
+
+            <!-- SETTINGS -->
+
+            <div id="settings" class="hidden">
+
+                <h2>Account Settings</h2>
+
+                <p>
+                    Manage your ALICE PANDAREE account.
+                </p>
+
+                <p style="color:var(--muted); margin-top:15px;">
+                    To change your password, use the password
+                    reset feature when available.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <h3>ALICE PANDAREE</h3>
+    <p>Timeless style. Modern identity.</p>
+    <p class="copyright">
+        © 2026 ALICE PANDAREE. All Rights Reserved.
+    </p>
+</footer>
+
+<script src="js/api.js"></script>
+
+<script>
+
+    function showTab(tabId, button) {
+
+        document.querySelectorAll(
+            ".account-content > div"
+        ).forEach(tab => {
+            tab.classList.add("hidden");
+        });
+
+        document.getElementById(tabId)
+            .classList.remove("hidden");
+
+        document.querySelectorAll(
+            ".account-sidebar button"
+        ).forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        if (tabId === "orders") {
+            loadOrders();
+        }
+    }
+
+    async function loadAccount() {
+
+        try {
+
+            const response = await apiRequest("/auth/me");
+
+            const user = response.user;
+
+            document.getElementById("user-name")
+                .textContent = user.name;
+
+            document.getElementById("user-email")
+                .textContent = user.email;
+
+            document.getElementById("user-role")
+                .textContent = user.role;
+
+        } catch (error) {
+
+            location.href = "login.html";
+
+        }
+
+    }
+
+    async function loadOrders() {
+
+        const container = document.getElementById("order-list");
+
+        try {
+
+            const orders = await apiRequest("/orders/my-orders");
+
+            if (!orders.length) {
+                container.textContent = "No orders yet.";
+                return;
+            }
+
+            container.innerHTML = orders.map(order => `
+
+                <div class="order-item">
+
+                    <h3>
+                        ${escapeHTML(order.orderNumber)}
+                    </h3>
+
+                    <p>
+                        Total:
+                        ฿${Number(order.total).toLocaleString("th-TH")}
+                    </p>
+
+                    <p>
+                        Status:
+                        ${escapeHTML(order.status)}
+                    </p>
+
+                    <p>
+                        Date:
+                        ${new Date(order.createdAt).toLocaleDateString()}
+                    </p>
+
+                </div>
+
+            `).join("");
+
+        } catch (error) {
+
+            container.textContent = "Unable to load orders.";
+
+        }
+
+    }
+
+    async function logout() {
+
+        try {
+
+            await apiRequest("/auth/logout", {
+                method: "POST"
+            });
+
+            location.href = "index.html";
+
+        } catch (error) {
+
+            alert("Unable to logout. Please try again.");
+
+        }
+
+    }
+
+    loadAccount();
+
+</script>
+
+</body>
+</html>

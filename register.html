@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | ALICE PANDAREE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .auth-section {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 470px;
+            padding: 45px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+        }
+
+        .auth-box h1 {
+            font-family: var(--serif);
+            font-size: 38px;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            text-align: center;
+            margin: 12px 0 30px;
+        }
+
+        .auth-box label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #0B0B0B;
+            border: 1px solid var(--border);
+            color: white;
+            outline: none;
+        }
+
+        .auth-box input:focus {
+            border-color: var(--gold);
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--gold);
+            border: none;
+            color: black;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .auth-submit:disabled {
+            opacity: .5;
+        }
+
+        .auth-footer {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        .auth-footer a {
+            color: var(--gold);
+        }
+
+        .auth-message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .error {
+            color: #e58b8b;
+        }
+
+        .success {
+            color: #9ac89b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        ALICE <span>PANDAREE</span>
+    </a>
+
+    <a href="shop.html">Shop</a>
+
+</header>
+
+<main class="auth-section">
+
+    <section class="auth-box">
+
+        <p class="eyebrow" style="text-align:center;">
+            JOIN OUR WORLD
+        </p>
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Become a part of ALICE PANDAREE.
+        </p>
+
+        <form id="register-form">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your full name"
+                required
+                minlength="2"
+                maxlength="100"
+                autocomplete="name"
+            >
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="your@email.com"
+                required
+                autocomplete="email"
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="At least 8 characters"
+                required
+                minlength="8"
+                autocomplete="new-password"
+            >
+
+            <label>Confirm Password</label>
+
+            <input
+                type="password"
+                id="confirm-password"
+                placeholder="Confirm your password"
+                required
+                minlength="8"
+                autocomplete="new-password"
+            >
+
+            <button type="submit" class="auth-submit">
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+        <p id="message" class="auth-message"></p>
+
+        <div class="auth-footer">
+
+            Already have an account?
+
+            <a href="login.html">
+                Sign In
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <h3>ALICE PANDAREE</h3>
+
+    <p>Timeless style. Modern identity.</p>
+
+</footer>
+
+<script src="js/api.js"></script>
+
+<script>
+
+const registerForm = document.getElementById("register-form");
+const message = document.getElementById("message");
+
+registerForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+
+    const button = registerForm.querySelector("button");
+
+    if(password !== confirmPassword) {
+
+        message.textContent = "Passwords do not match.";
+        message.className = "auth-message error";
+
+        return;
+
+    }
+
+    button.disabled = true;
+    message.textContent = "Creating your account...";
+    message.className = "auth-message";
+
+    try {
+
+        await apiRequest("/auth/register", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+                name,
+                email,
+                password
+            })
+
+        });
+
+        message.textContent = "Account created successfully!";
+        message.classList.add("success");
+
+        setTimeout(() => {
+            location.href = "login.html";
+        }, 1000);
+
+    } catch(error) {
+
+        message.textContent = error.message;
+        message.classList.add("error");
+
+        button.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

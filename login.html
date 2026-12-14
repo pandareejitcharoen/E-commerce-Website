@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ALICE PANDAREE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .auth-section {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 45px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+        }
+
+        .auth-box h1 {
+            font-family: var(--serif);
+            font-size: 38px;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .auth-box .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin: 12px 0 35px;
+        }
+
+        .auth-box label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 22px;
+            background: #0B0B0B;
+            border: 1px solid var(--border);
+            color: white;
+            outline: none;
+        }
+
+        .auth-box input:focus {
+            border-color: var(--gold);
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--gold);
+            border: none;
+            color: black;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .auth-submit:disabled {
+            opacity: .5;
+        }
+
+        .auth-footer {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        .auth-footer a {
+            color: var(--gold);
+        }
+
+        .auth-message {
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .error {
+            color: #e58b8b;
+        }
+
+        .success {
+            color: #9ac89b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        ALICE <span>PANDAREE</span>
+    </a>
+
+    <a href="shop.html">Continue Shopping</a>
+
+</header>
+
+<main class="auth-section">
+
+    <section class="auth-box">
+
+        <p class="eyebrow" style="text-align:center;">
+            WELCOME BACK
+        </p>
+
+        <h1>Sign In</h1>
+
+        <p class="subtitle">
+            Enter your account details.
+        </p>
+
+        <form id="login-form">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="your@email.com"
+                required
+                autocomplete="email"
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit" class="auth-submit">
+                SIGN IN
+            </button>
+
+        </form>
+
+        <p id="message" class="auth-message"></p>
+
+        <div class="auth-footer">
+
+            Don't have an account?
+
+            <a href="register.html">
+                Create Account
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <h3>ALICE PANDAREE</h3>
+
+    <p>Timeless style. Modern identity.</p>
+
+</footer>
+
+<script src="js/api.js"></script>
+
+<script>
+
+const loginForm = document.getElementById("login-form");
+const message = document.getElementById("message");
+
+loginForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = loginForm.querySelector("button");
+
+    button.disabled = true;
+    message.textContent = "Signing in...";
+    message.className = "auth-message";
+
+    try {
+
+        const result = await apiRequest("/auth/login", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+
+                email: document.getElementById("email").value.trim(),
+
+                password: document.getElementById("password").value
+
+            })
+
+        });
+
+        message.textContent = "Login successful!";
+        message.classList.add("success");
+
+        setTimeout(() => {
+
+            if(result.user.role === "ADMIN") {
+                location.href = "admin.html";
+            } else {
+                location.href = "account.html";
+            }
+
+        }, 800);
+
+    } catch(error) {
+
+        message.textContent = error.message;
+        message.classList.add("error");
+
+        button.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

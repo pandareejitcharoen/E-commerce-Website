@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Admin Dashboard | ALICE PANDAREE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <h2>ALICE <span>PANDAREE</span></h2>
+
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#products">Products</a>
+            <a href="#orders">Orders</a>
+            <a href="#customers">Customers</a>
+            <a href="#inventory">Inventory</a>
+            <a href="#payments">Payments</a>
+            <button id="logout">Logout</button>
+        </nav>
+
+    </aside>
+
+<section id="product-management">
+
+    <div class="product-management-header">
+        <div>
+            <p class="eyebrow">STORE MANAGEMENT</p>
+            <h2>Product Management</h2>
+            <p>Manage your products and pricing.</p>
+        </div>
+
+        <button
+            class="add-product-btn"
+            id="add-product-btn"
+            type="button"
+        >
+            + ADD NEW PRODUCT
+        </button>
+    </div>
+
+    <div id="product-form-container" class="hidden">
+
+        <form id="product-form">
+
+            <h3 id="form-title">Add New Product</h3>
+
+            <input type="hidden" id="product-id">
+
+            <label>Product Name</label>
+            <input id="product-name" required maxlength="150">
+
+            <label>Product Slug (URL)</label>
+            <input
+                id="product-slug"
+                required
+                pattern="[a-z0-9-]+"
+                placeholder="signature-black-dress"
+            >
+
+            <label>Description</label>
+            <textarea id="product-description" required></textarea>
+
+            <label>Sale Price (THB)</label>
+            <input
+                id="product-price"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+            >
+
+            <label>Original Price (THB)</label>
+            <input
+                id="product-original-price"
+                type="number"
+                min="0"
+                step="0.01"
+            >
+
+            <label>Product Image URL</label>
+            <input
+                id="product-image"
+                type="url"
+                placeholder="https://example.com/product.jpg"
+            >
+
+            <label>Category ID</label>
+            <input
+                id="product-category"
+                type="number"
+                min="1"
+                required
+            >
+
+            <label>Stock Quantity</label>
+            <input
+                id="product-stock"
+                type="number"
+                min="0"
+                required
+            >
+
+            <div class="form-actions">
+
+                <button type="submit" class="add-product-btn">
+                    SAVE PRODUCT
+                </button>
+
+                <button
+                    type="button"
+                    id="cancel-product-btn"
+                    class="cancel-product-btn"
+                >
+                    CANCEL
+                </button>
+
+            </div>
+
+            <p id="product-message"></p>
+
+        </form>
+
+    </div>
+
+    <div class="product-table-wrapper">
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="product-table-body"></tbody>
+
+        </table>
+    </div>
+
+</section>
+
+    <main class="admin-main">
+
+        <header>
+            <p>ADMINISTRATION</p>
+            <h1>Dashboard Overview</h1>
+        </header>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <p>Total Revenue</p>
+                <h2 id="revenue">฿0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Total Orders</p>
+                <h2 id="orders-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Total Products</p>
+                <h2 id="products-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Total Customers</p>
+                <h2 id="customers-count">0</h2>
+            </article>
+
+        </section>
+
+        <section id="products">
+            <h2>Product Management</h2>
+            <div id="admin-products"></div>
+        </section>
+
+        <section id="orders">
+            <h2>Order Management</h2>
+            <div id="admin-orders"></div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/product-management.js"></script>
+
+</body>
+</html>
